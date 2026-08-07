@@ -1,0 +1,10 @@
+{
+  "name": "deu-negocio-app",
+  "version": "1.0.0",
+  "description": "App cliente Deu Negócio — swipe Me Interessei / Não Me Interessei",
+  "private": true,
+  "main": "src/index.html",
+  "scripts": {
+    "start": "npx --yes serve src -p 4173"
+  }
+}

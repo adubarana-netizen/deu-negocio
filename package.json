@@ -1,0 +1,22 @@
+{
+  "name": "deu-negocio",
+  "version": "1.0.0",
+  "description": "Deu Negócio — intermediário de contatos entre clientes e anunciantes",
+  "private": true,
+  "workspaces": [
+    "admin",
+    "backend",
+    "app"
+  ],
+  "scripts": {
+    "env:generate": "node scripts/generate-runtime-config.mjs",
+    "admin": "npm run env:generate && npm start --workspace=deu-negocio-admin",
+    "backend": "npm run env:generate && npm start --workspace=deu-negocio-backend",
+    "deploy:ai": "node scripts/deploy-ai-worker.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
+  },
+  "author": "Deu Negócio",
+  "license": "UNLICENSED"
+}

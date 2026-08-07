@@ -1,0 +1,12 @@
+{
+  "appId": "com.deunegocio.app",
+  "appName": "Deu Negócio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

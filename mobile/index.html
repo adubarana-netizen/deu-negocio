@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Deu Negócio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f3f9eb',
+              100: '#e4f2cf',
+              500: '#77B635',
+              600: '#5f9628',
+              700: '#4a7720',
+              900: '#2a4512',
+              blue: '#1E74D5',
+              green: '#77B635',
+              dark: '#0B111F',
+            },
+            ink: { 100: '#f1f5f9', 200: '#e2e8f0', 400: '#94a3b8', 500: '#64748b', 700: '#334155', 800: '#1e293b', 900: '#0B111F' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="text-ink-900 overflow-hidden">
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="preview-badge">Preview celular</span>
+      <span>100%</span>
+    </div>
+
+    <div class="phone-content">
+      <!-- Splash de marca (alguns segundos ao abrir) -->
+      <div id="boot-splash" class="boot-splash" aria-label="Deu Negócio">
+        <img src="assets/brand-splash.png" alt="Deu Negócio" class="boot-splash-img" />
+      </div>
+      <!-- ========== LOGIN ========== -->
+      <section id="screen-login" class="screen screen-login">
+        <div class="login-splash" role="img" aria-label="Deu Negócio — O encontro certo entre anunciantes e oportunidades">
+          <img src="assets/brand-splash.png" alt="" class="login-splash-img" />
+        </div>
+        <div class="login-actions">
+          <button type="button" id="btn-ir-criar" class="btn btn-primary">
+            Criar conta
+          </button>
+          <button type="button" id="btn-ja-tenho" class="btn btn-login-secondary">
+            Já tenho conta (e-mail)
+          </button>
+          <button type="button" id="btn-continuar-visitante" class="btn btn-ghost btn-ghost-on-splash">
+            Continuar explorando
+          </button>
+          <button type="button" id="btn-google" class="btn btn-google hidden" hidden aria-hidden="true">
+            <span class="g-icon">G</span>
+            Entrar com Google
+          </button>
+          <p class="login-note" id="login-note">
+            Explore o feed sem cadastro. Conta só na hora de falar no WhatsApp.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========== CRIAR CONTA ========== -->
+      <section id="screen-criar" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="login">← Voltar</button>
+          <h2>Criar conta</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <form id="form-criar-conta" autocomplete="on">
+            <label class="label">Nome completo</label>
+            <input id="cad-nome" class="input" name="name" type="text" placeholder="Nome Completo (Sem abreviações)" autocomplete="name" required />
+            <p class="hint" style="margin-top:0">Informe nome e sobrenome, sem abreviações (ex.: Maria Silva Santos).</p>
+
+            <label class="label">E-mail</label>
+            <input id="cad-email" class="input" name="email" type="email" placeholder="voce@email.com" autocomplete="username" required />
+
+            <label class="label">Senha</label>
+            <div class="password-wrap">
+              <input id="cad-senha" class="input" name="password" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required minlength="6" />
+              <button type="button" class="password-toggle" data-toggle-password="cad-senha" aria-label="Mostrar senha">👁</button>
+            </div>
+
+            <label class="label">Confirmar senha</label>
+            <div class="password-wrap">
+              <input id="cad-senha2" class="input" name="password_confirm" type="password" placeholder="Repita a senha" autocomplete="new-password" required minlength="6" />
+              <button type="button" class="password-toggle" data-toggle-password="cad-senha2" aria-label="Mostrar senha">👁</button>
+            </div>
+
+            <p id="cad-erro" class="erro hidden"></p>
+
+            <label class="terms-check-row" for="cad-aceite-termos">
+              <input type="checkbox" id="cad-aceite-termos" />
+              <span class="terms-check-text">
+                Li e concordo com os
+                <button type="button" id="btn-abrir-termos" class="terms-link">Termos de Uso e Políticas de Privacidade</button>
+                do Deu Negócio
+              </span>
+            </label>
+
+            <label class="terms-check-row" for="cad-manter-logado">
+              <input type="checkbox" id="cad-manter-logado" checked />
+              <span class="terms-check-text">Manter-me conectado neste aparelho</span>
+            </label>
+
+            <button type="submit" id="btn-criar-continuar" class="btn btn-primary mt-4" disabled>Continuar</button>
+            <button type="button" id="btn-criar-ja-tenho" class="btn btn-secondary-light mt-2">Já tenho conta</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========== CONFIRMAR E-MAIL ========== -->
+      <section id="screen-verificar-email" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="criar">← Voltar</button>
+          <h2>Confirmar e-mail</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad">
+          <p class="hint" id="verificar-email-hint">
+            Enviamos um código de 6 dígitos para o seu e-mail. Digite-o abaixo para ativar a conta.
+          </p>
+          <label class="label">Código</label>
+          <input id="verificar-codigo" class="input" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code" />
+          <p id="verificar-erro" class="erro hidden"></p>
+          <button type="button" id="btn-verificar-email" class="btn btn-primary mt-4">Confirmar</button>
+          <button type="button" id="btn-reenviar-codigo" class="btn btn-ghost mt-2">Reenviar código</button>
+        </div>
+      </section>
+
+      <!-- ========== LOGIN E-MAIL ========== -->
+      <section id="screen-email-login" class="screen screen-auth-brand">
+        <div class="login-splash" aria-hidden="true">
+          <img src="assets/brand-splash.png" alt="" class="login-splash-img" />
+        </div>
+        <header class="topbar topbar-on-splash">
+          <button type="button" class="btn-back btn-back-on-splash" data-back="login">← Voltar</button>
+          <h2>Entrar</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad auth-form-on-splash">
+          <form id="form-email-login" autocomplete="on">
+            <label class="label">E-mail</label>
+            <input id="login-email" class="input" name="username" type="email" placeholder="voce@email.com" autocomplete="username" required />
+            <label class="label">Senha</label>
+            <div class="password-wrap">
+              <input id="login-senha" class="input" name="password" type="password" placeholder="Sua senha" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" data-toggle-password="login-senha" aria-label="Mostrar senha">👁</button>
+            </div>
+            <label class="terms-check-row terms-check-on-splash" for="login-manter-logado">
+              <input type="checkbox" id="login-manter-logado" checked />
+              <span class="terms-check-text">Manter-me conectado neste aparelho</span>
+            </label>
+            <p id="login-erro" class="erro hidden"></p>
+            <button type="submit" id="btn-email-entrar" class="btn btn-primary mt-4">Entrar</button>
+            <button type="button" id="btn-esqueci-senha" class="btn btn-ghost btn-ghost-on-splash mt-2">Esqueci minha senha</button>
+            <button type="button" id="btn-login-ir-criar" class="btn btn-login-secondary mt-2">Criar conta</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========== RECUPERAR SENHA ========== -->
+      <section id="screen-recuperar-senha" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="email-login">← Voltar</button>
+          <h2>Recuperar senha</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <p class="hint">Confirme sua identidade com os dados da conta. Se baterem, você poderá redefinir a senha.</p>
+
+          <div id="recuperar-passo-identidade">
+            <label class="label">Receber redefinição por</label>
+            <select id="rec-canal" class="input">
+              <option value="email">E-mail</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+
+            <label class="label" id="rec-contato-label">E-mail</label>
+            <input id="rec-contato" class="input" type="text" placeholder="voce@email.com" autocomplete="off" />
+
+            <label class="label">Documento</label>
+            <div class="doc-tipo-row">
+              <label class="doc-tipo-opt"><input type="radio" name="rec-doc-tipo" value="cpf" checked /> CPF</label>
+              <label class="doc-tipo-opt"><input type="radio" name="rec-doc-tipo" value="cnpj" /> CNPJ</label>
+            </div>
+            <input id="rec-documento" class="input" type="text" inputmode="numeric" placeholder="CPF ou CNPJ" autocomplete="off" />
+
+            <label class="label">Nome completo</label>
+            <input id="rec-nome" class="input" type="text" placeholder="Nome Completo (Sem abreviações)" autocomplete="off" />
+
+            <p id="rec-erro" class="erro hidden"></p>
+            <button type="button" id="btn-rec-validar" class="btn btn-primary mt-4">Validar identidade</button>
+          </div>
+
+          <div id="recuperar-passo-senha" class="hidden">
+            <p class="hint" id="rec-destino-hint">Identidade confirmada. Em produção o link seria enviado ao canal escolhido. Defina a nova senha abaixo.</p>
+          <label class="label">Nova senha</label>
+          <div class="password-wrap">
+            <input id="rec-nova-senha" class="input" type="password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+            <button type="button" class="password-toggle" data-toggle-password="rec-nova-senha" aria-label="Mostrar senha">👁</button>
+          </div>
+          <label class="label">Confirmar nova senha</label>
+          <div class="password-wrap">
+            <input id="rec-nova-senha2" class="input" type="password" placeholder="Repita a nova senha" autocomplete="new-password" />
+            <button type="button" class="password-toggle" data-toggle-password="rec-nova-senha2" aria-label="Mostrar senha">👁</button>
+          </div>
+            <p id="rec-senha-erro" class="erro hidden"></p>
+            <button type="button" id="btn-rec-salvar" class="btn btn-primary mt-4">Redefinir senha</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TIPO: CLIENTE / ANUNCIANTE ========== -->
+      <section id="screen-tipo" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="criar">← Voltar</button>
+          <h2>Como vai usar?</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad">
+          <p class="hint">Escolha um perfil. Se errar, é só voltar e trocar.</p>
+
+          <button type="button" class="choice-card" data-tipo="cliente">
+            <strong>Cliente</strong>
+            <span>Quero encontrar negócios e serviços perto de mim</span>
+          </button>
+
+          <button type="button" class="choice-card" data-tipo="anunciante">
+            <strong>Anunciante</strong>
+            <span>Quero divulgar meu negócio e receber contatos</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== TIPO DE NEGÓCIO ========== -->
+      <section id="screen-negocio-tipo" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="tipo">← Voltar</button>
+          <h2>Seu negócio</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <p class="hint">Qual tipo melhor descreve você?</p>
+          <div id="lista-tipos" class="choice-list"></div>
+        </div>
+      </section>
+
+      <!-- ========== SUBTIPO ========== -->
+      <section id="screen-negocio-subtipo" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="negocio-tipo">← Voltar</button>
+          <h2 id="titulo-subtipo">Especialidade</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <p class="hint" id="hint-subtipo">Escolha a especialidade.</p>
+          <input id="busca-subtipo" class="input" type="search" placeholder="Buscar na lista..." />
+          <div id="lista-subtipos" class="choice-list" style="margin-top:0.65rem"></div>
+        </div>
+      </section>
+
+      <!-- ========== DADOS DO NEGÓCIO ========== -->
+      <section id="screen-negocio-dados" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" id="back-dados-negocio" data-back="negocio-tipo">← Voltar</button>
+          <h2 id="titulo-dados-negocio">Dados e contato</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <label class="label">Tipo de documento *</label>
+          <div class="doc-tipo-row">
+            <label class="doc-tipo-opt">
+              <input type="radio" name="neg-doc-tipo" value="cnpj" checked />
+              <span>CNPJ (empresa)</span>
+            </label>
+            <label class="doc-tipo-opt">
+              <input type="radio" name="neg-doc-tipo" value="cpf" />
+              <span>CPF (autônomo/PF)</span>
+            </label>
+          </div>
+
+          <div id="bloco-cnpj">
+            <label class="label">CNPJ *</label>
+            <input id="neg-cnpj" class="input" type="text" inputmode="numeric" maxlength="18" placeholder="00.000.000/0000-00" autocomplete="off" />
+            <p class="hint" id="cnpj-status">Digite os 14 dígitos — buscamos na Receita Federal automaticamente.</p>
+          </div>
+
+          <div id="bloco-cpf" class="hidden">
+            <label class="label">CPF *</label>
+            <input id="neg-cpf" class="input" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" />
+            <p class="hint">Validamos o CPF pelo dígito verificador oficial (Módulo 11).</p>
+          </div>
+
+          <label class="label">Nome da empresa / negócio *</label>
+          <input id="neg-nome" class="input" type="text" placeholder="Ex.: Café da Esquina" />
+
+          <label class="label">WhatsApp (principal) *</label>
+          <input id="neg-whatsapp" class="input" type="tel" placeholder="(11) 99999-9999" />
+
+          <label class="label">E-mail de contato</label>
+          <input id="neg-email" class="input" type="email" placeholder="contato@negocio.com" />
+
+          <label class="label">Instagram <span class="opt">(opcional)</span></label>
+          <input id="neg-insta" class="input" type="text" placeholder="@seuinstagram" />
+
+          <label class="label">TikTok <span class="opt">(opcional)</span></label>
+          <input id="neg-tiktok" class="input" type="text" placeholder="@seutiktok" />
+
+          <label class="label">Link Shopee <span class="opt">(opcional)</span></label>
+          <input id="neg-shopee" class="input" type="url" placeholder="https://shopee.com.br/sua-loja" />
+
+          <label class="label">Link Mercado Livre <span class="opt">(opcional)</span></label>
+          <input id="neg-mercadolivre" class="input" type="url" placeholder="https://lista.mercadolivre.com.br/..." />
+
+          <div class="grid-2">
+            <div>
+              <label class="label">Estado *</label>
+              <select id="neg-estado" class="input"></select>
+            </div>
+            <div>
+              <label class="label">Cidade *</label>
+              <select id="neg-cidade" class="input" disabled>
+                <option value="">Selecione o estado</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="label">Endereço *</label>
+          <input id="neg-endereco" class="input" type="text" placeholder="Rua, número, bairro" />
+          <p class="hint">Digite o endereço — o app monta o ponto no Maps automaticamente.</p>
+
+          <div class="row-actions loc-actions">
+            <button type="button" id="btn-usar-gps" class="btn btn-ghost btn-sm">Usar minha localização</button>
+            <button type="button" id="btn-abrir-maps" class="btn btn-ghost btn-sm">Abrir no Maps</button>
+          </div>
+          <p id="gps-status" class="hint hidden"></p>
+
+          <label class="label">Link do Google Maps <span class="opt">(opcional)</span></label>
+          <input id="neg-maps" class="input" type="url" placeholder="Só se quiser colar um link pronto" />
+
+          <p id="neg-erro" class="erro hidden"></p>
+          <button type="button" id="btn-neg-continuar" class="btn btn-primary mt-3">Continuar para o anúncio</button>
+        </div>
+      </section>
+
+      <!-- ========== CRIAR ANÚNCIO ========== -->
+      <section id="screen-criar-anuncio" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" data-back="negocio-dados">← Voltar</button>
+          <h2 id="titulo-criar-anuncio">Criar anúncio</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <p class="hint" id="hint-criar-anuncio">Publique com foto e descrição do produto ou serviço.</p>
+
+          <label class="label">Foto do anúncio *</label>
+          <p class="hint hint-foto-tutorial" id="hint-foto-tutorial">
+            Adicione uma imagem própria do seu negócio ou produto. Sem foto pronta? Gere uma imagem profissional com IA (limite de 3 gerações grátis). Descreva o produto <strong>apoiado em uma mesa ou cenário real</strong> — assim a foto fica comercial e realista.
+          </p>
+          <div class="image-picker" id="image-picker" data-tour="anuncio-foto">
+            <input type="file" id="anuncio-imagem" accept="image/*" hidden />
+            <img id="anuncio-preview" class="hidden" alt="Prévia" />
+            <div id="anuncio-placeholder" class="image-placeholder">
+              <span>Sem foto ainda</span>
+              <small>Escolha uma das opções abaixo</small>
+            </div>
+            <div id="ia-loading" class="ia-loading hidden" aria-live="polite">
+              <div class="ia-spinner" aria-hidden="true"></div>
+              <p>A IA está criando sua imagem, aguarde...</p>
+            </div>
+          </div>
+          <div class="img-options">
+            <button type="button" id="btn-foto-propria" class="btn btn-ghost btn-sm">Escolher Foto da Galeria</button>
+            <button type="button" id="btn-foto-ilustrativa" class="btn btn-primary btn-sm">Imagem ilustrativa</button>
+          </div>
+
+          <div class="ia-generator" id="ia-generator" data-tour="ia-gerar">
+            <label class="label" for="ia-prompt">Gerar com inteligência artificial</label>
+            <textarea
+              id="ia-prompt"
+              class="input textarea"
+              rows="3"
+              maxlength="500"
+              placeholder="Ex.: Foto profissional de três hambúrgueres artesanais de sabores diferentes, organizados e apoiados em cima de uma mesa de madeira de um restaurante, fundo desfocado, fotografia de comida, realista."
+            ></textarea>
+            <p class="hint ia-exemplo">
+              Exemplo: Foto profissional de três hambúrgueres artesanais de sabores diferentes, organizados e apoiados em cima de uma mesa de madeira de um restaurante, fundo desfocado, fotografia de comida, realista.
+            </p>
+            <button type="button" id="btn-gerar-ia" class="btn btn-ia">✨ Gerar Imagem com IA</button>
+            <p class="hint ia-restante" id="ia-restante">Gerações restantes: 3</p>
+            <p id="ia-erro" class="erro hidden"></p>
+          </div>
+
+          <label class="label">Título</label>
+          <input id="anuncio-titulo" class="input" type="text" placeholder="Ex.: Almoço executivo" />
+
+          <div id="bloco-subtipo-anuncio" class="hidden">
+            <label class="label" id="label-subtipo-anuncio">Especialidade / tipo</label>
+            <select id="anuncio-subtipo" class="input"></select>
+          </div>
+
+          <div id="bloco-vaga" class="hidden">
+            <label class="label">Cargo / função</label>
+            <input id="anuncio-cargo" class="input" type="text" placeholder="Ex.: Vendedor, Auxiliar de produção..." />
+            <label class="label">Benefícios</label>
+            <textarea id="anuncio-beneficios" class="input textarea" rows="2" placeholder="VT, VR, plano de saúde, vale alimentação..."></textarea>
+          </div>
+
+          <div id="bloco-evento" class="hidden">
+            <label class="label">Data do evento</label>
+            <input id="anuncio-data-evento" class="input" type="date" />
+            <label class="label">Local do evento</label>
+            <input id="anuncio-local-evento" class="input" type="text" placeholder="Espaço, arena, praça..." />
+          </div>
+
+          <label class="label" id="label-preco">Preço / valor (R$)</label>
+          <p class="hint" id="hint-preco" style="margin-top:0">Conforme o tipo do seu negócio.</p>
+          <input id="anuncio-preco" class="input" type="number" min="0" step="0.01" placeholder="Ex.: 49,90" />
+          <label class="check-row">
+            <input type="checkbox" id="anuncio-sob-consulta" />
+            <span>Sob consulta (sem preço fixo)</span>
+          </label>
+
+          <div class="section-head" style="margin-top:1rem">
+            <h3>Links e vitrines</h3>
+          </div>
+          <p class="hint" style="margin-top:0">O cliente verá esses atalhos após dar Me Interessei.</p>
+          <label class="label">Instagram <span class="opt">(opcional)</span></label>
+          <input id="anuncio-insta" class="input" type="text" placeholder="@seuinstagram" />
+          <label class="label">TikTok <span class="opt">(opcional)</span></label>
+          <input id="anuncio-tiktok" class="input" type="text" placeholder="@seutiktok" />
+          <label class="label">Shopee <span class="opt">(opcional)</span></label>
+          <input id="anuncio-shopee" class="input" type="url" placeholder="https://shopee.com.br/..." />
+          <label class="label">Mercado Livre <span class="opt">(opcional)</span></label>
+          <input id="anuncio-mercadolivre" class="input" type="url" placeholder="https://produto.mercadolivre.com.br/..." />
+
+          <label class="label">Descrição do produto ou serviço *</label>
+          <textarea id="anuncio-desc" class="input textarea" rows="5" placeholder="Conte o que oferece, diferenciais e como pode ajudar o cliente..."></textarea>
+
+          <p id="anuncio-erro" class="erro hidden"></p>
+          <button type="button" id="btn-publicar" class="btn btn-primary mt-3">Publicar anúncio</button>
+        </div>
+      </section>
+
+      <!-- ========== MEUS ANÚNCIOS (ANUNCIANTE) ========== -->
+      <section id="screen-meus-anuncios" class="screen screen-painel">
+        <header class="feed-header painel-header shrink-0">
+          <div class="painel-brand">
+            <p class="eyebrow">Painel do anunciante</p>
+            <h2 id="painel-ola" class="painel-title">Meus anúncios</h2>
+          </div>
+          <div class="painel-header-actions">
+            <button type="button" id="btn-tutorial-anunciante" class="btn-text" title="Tutorial">Tutorial</button>
+            <button type="button" id="btn-sair-anunciante" class="btn-text">Sair</button>
+          </div>
+        </header>
+
+        <div class="screen-body form-pad scroll pb-nav">
+          <div class="saldo-box" id="saldo-box" data-tour="painel-cota">
+            <div class="saldo-main">
+              <div class="saldo-top">
+                <div>
+                  <p class="saldo-label" id="saldo-label">Saldo do mês</p>
+                  <p class="saldo-value"><span id="saldo-usados">0</span>/<span id="saldo-cota">10</span> anúncios</p>
+                </div>
+                <span id="saldo-status" class="badge-pago">Taxa R$ 10</span>
+              </div>
+              <div class="cota-progress" aria-hidden="true">
+                <div id="cota-progress-bar" class="cota-progress-fill"></div>
+              </div>
+              <p class="saldo-hint" id="saldo-hint">Apague um para liberar vaga e criar outro.</p>
+            </div>
+          </div>
+          <button type="button" id="btn-abrir-cota" class="btn btn-ghost btn-sm" style="margin-bottom:0.85rem" data-tour="painel-turbinar">Liberar mais anúncios</button>
+
+          <div class="section-head" data-tour="painel-lista">
+            <h3>Seus anúncios</h3>
+            <button type="button" id="btn-novo-anuncio" class="btn-text" data-tour="painel-novo">+ Novo</button>
+          </div>
+          <div id="lista-meus-anuncios" class="ads-list painel-ads"></div>
+
+          <div class="section-head" style="margin-top:1rem">
+            <h3>Códigos de avaliação</h3>
+          </div>
+          <button type="button" id="btn-abrir-gerar-codigo" class="btn btn-primary">Gerar código de avaliação</button>
+          <div id="lista-codigos-anunciante" class="ads-list" style="margin-top:0.65rem"></div>
+        </div>
+
+        <nav class="bottom-nav floating-tab anunciante-nav" data-tour="nav-anunciante">
+          <button type="button" class="nav-item active" data-nav="meus-anuncios" data-tour="nav-anuncios">
+            <span class="nav-ico" aria-hidden="true">▦</span>
+            <span>Anúncios</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="estatisticas" data-tour="nav-stats">
+            <span class="nav-ico" aria-hidden="true">◔</span>
+            <span>Stats</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="criar-anuncio" id="nav-novo" data-tour="nav-novo">
+            <span class="nav-ico" aria-hidden="true">＋</span>
+            <span>Novo</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ========== ESTATÍSTICAS (ANUNCIANTE) ========== -->
+      <section id="screen-estatisticas" class="screen screen-painel">
+        <header class="feed-header painel-header shrink-0">
+          <div class="painel-brand">
+            <p class="eyebrow">Painel do anunciante</p>
+            <h2 class="painel-title">Estatísticas</h2>
+          </div>
+          <button type="button" id="btn-sair-stats" class="btn-text">Sair</button>
+        </header>
+
+        <div class="screen-body form-pad scroll pb-nav">
+          <p class="fav-hint">Desempenho total dos seus anúncios e cliques nos links.</p>
+
+          <div class="kpi-row" id="kpi-totais">
+            <div class="kpi">
+              <span class="kpi-ico" aria-hidden="true">💚</span>
+              <span id="kpi-interesses">0</span>
+              <small>Me Interessei</small>
+            </div>
+            <div class="kpi">
+              <span class="kpi-ico" aria-hidden="true">👎</span>
+              <span id="kpi-rejeicoes">0</span>
+              <small>Não Me Interessei</small>
+            </div>
+            <div class="kpi">
+              <span class="kpi-ico" aria-hidden="true">👁</span>
+              <span id="kpi-views">0</span>
+              <small>Visualizações</small>
+            </div>
+          </div>
+
+          <div class="kpi-row kpi-row-2">
+            <div class="kpi">
+              <span class="kpi-ico" aria-hidden="true">💬</span>
+              <span id="kpi-contatos">0</span>
+              <small>Contatos liberados</small>
+            </div>
+            <div class="kpi">
+              <span class="kpi-ico" aria-hidden="true">📈</span>
+              <span id="kpi-taxa">0%</span>
+              <small>Taxa de interesse</small>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top:0.35rem">
+            <h3>Cliques em links</h3>
+          </div>
+          <div class="kpi-row kpi-row-links">
+            <div class="kpi kpi-link">
+              <span class="kpi-ico" aria-hidden="true">💬</span>
+              <span id="kpi-wa">0</span>
+              <small>WhatsApp</small>
+            </div>
+            <div class="kpi kpi-link">
+              <span class="kpi-ico" aria-hidden="true">📍</span>
+              <span id="kpi-maps">0</span>
+              <small>Maps</small>
+            </div>
+            <div class="kpi kpi-link">
+              <span class="kpi-ico" aria-hidden="true">📷</span>
+              <span id="kpi-ig">0</span>
+              <small>Instagram</small>
+            </div>
+            <div class="kpi kpi-link">
+              <span class="kpi-ico" aria-hidden="true">🎵</span>
+              <span id="kpi-tt">0</span>
+              <small>TikTok</small>
+            </div>
+            <div class="kpi kpi-link">
+              <span class="kpi-ico" aria-hidden="true">🛒</span>
+              <span id="kpi-shopee">0</span>
+              <small>Shopee</small>
+            </div>
+            <div class="kpi kpi-link">
+              <span class="kpi-ico" aria-hidden="true">💛</span>
+              <span id="kpi-ml">0</span>
+              <small>Mercado Livre</small>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top:0.75rem">
+            <h3>Por anúncio</h3>
+          </div>
+          <div id="lista-stats-anuncios" class="ads-list painel-ads"></div>
+        </div>
+
+        <nav class="bottom-nav floating-tab anunciante-nav">
+          <button type="button" class="nav-item" data-nav="meus-anuncios">
+            <span class="nav-ico" aria-hidden="true">▦</span>
+            <span>Anúncios</span>
+          </button>
+          <button type="button" class="nav-item active" data-nav="estatisticas">
+            <span class="nav-ico" aria-hidden="true">◔</span>
+            <span>Stats</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="criar-anuncio">
+            <span class="nav-ico" aria-hidden="true">＋</span>
+            <span>Novo</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ========== FEED (SWIPE) ========== -->
+      <section id="screen-feed" class="screen screen-feed">
+        <header class="feed-header feed-header-premium">
+          <div class="feed-user">
+            <button type="button" id="btn-feed-avatar" class="feed-avatar" aria-label="Perfil" title="Perfil" data-tour="feed-avatar">
+              <img id="feed-avatar-img" class="feed-avatar-img hidden" alt="" />
+              <span id="feed-avatar-letter">D</span>
+            </button>
+            <div class="feed-user-text">
+              <p class="feed-welcome-line">Bem-vindo de volta,</p>
+              <h2 id="feed-ola" class="feed-user-name">Olá</h2>
+            </div>
+          </div>
+          <div class="feed-actions">
+            <button type="button" id="btn-feed-entrar" class="btn-text hidden" title="Entrar ou criar conta">Entrar</button>
+            <button type="button" id="btn-voltar-painel" class="btn-text hidden">Painel</button>
+            <button type="button" id="btn-abrir-filtros" class="btn-filter" aria-label="Filtros" title="Filtros" data-tour="feed-filtros">
+              <span aria-hidden="true">🎛️</span>
+              <span id="filtro-dot" class="filtro-dot hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <main class="feed-deck">
+          <div class="swipe-hints" aria-label="Deslize o anúncio">
+            <button id="btn-nao" type="button" class="swipe-hint swipe-hint-no" aria-label="Não me interessei — deslize para a esquerda" data-tour="swipe-nao">
+              <span class="hint-arrow" aria-hidden="true">←</span>
+              <span class="hint-text">Sem interesse</span>
+            </button>
+            <button id="btn-sim" type="button" class="swipe-hint swipe-hint-yes" aria-label="Deu Negócio — deslize para a direita" data-tour="swipe-sim">
+              <span class="hint-text">Deu Negócio</span>
+              <span class="hint-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="deck-stage">
+            <div id="card" class="swipe-card card-swipe swipe-card-immersive" data-tour="swipe-card">
+              <div class="swipe-media">
+                <img id="card-img" class="swipe-img hidden" alt="" />
+                <div id="card-fallback" class="swipe-fallback" aria-hidden="true"></div>
+                <div class="swipe-gradient"></div>
+                <div class="card-actions-stack" data-tour="card-actions">
+                  <button id="btn-fav" type="button" class="card-fav-btn" aria-label="Favorito" title="Favorito" data-tour="swipe-fav">
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                      <path
+                        class="star-path"
+                        d="M12 2.8l2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.7 6.6 19.6l1-6.1-4.4-4.3 6.1-.9L12 2.8z"
+                      />
+                    </svg>
+                  </button>
+                  <button id="btn-share" type="button" class="card-share-btn" aria-label="Compartilhar anúncio" title="Compartilhar" data-tour="swipe-share">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <circle cx="18" cy="5" r="3"/>
+                      <circle cx="6" cy="12" r="3"/>
+                      <circle cx="18" cy="19" r="3"/>
+                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                    </svg>
+                  </button>
+                  <button id="btn-denunciar" type="button" class="card-report-btn" aria-label="Denunciar anúncio" title="Denunciar" data-tour="swipe-denunciar">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                      <line x1="4" y1="22" x2="4" y2="15"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="swipe-badges">
+                  <span id="card-boost" class="badge-promo hidden">Oferta</span>
+                  <span id="card-cat" class="badge-cat"></span>
+                </div>
+                <div class="swipe-stamp swipe-stamp-no" aria-hidden="true">Passar</div>
+                <div class="swipe-stamp swipe-stamp-yes" aria-hidden="true">Deu Negócio!</div>
+                <div class="swipe-overlay">
+                  <h2 id="card-titulo" class="swipe-title"></h2>
+                  <p id="card-dist" class="swipe-dist"></p>
+                  <p id="card-desc" class="swipe-desc-on-media"></p>
+                  <p id="card-preco" class="swipe-price-on-media"></p>
+                  <p id="card-local" class="swipe-local-on-media hidden"></p>
+                </div>
+              </div>
+            </div>
+
+            <div id="vazio" class="feed-empty hidden">
+              <p>Nenhum anúncio por aqui.<br />Ajuste os filtros e tente de novo.</p>
+            </div>
+          </div>
+        </main>
+
+        <nav class="bottom-nav client-nav floating-tab" id="nav-cliente" data-tour="nav-cliente">
+          <button type="button" class="nav-item active" data-client-nav="feed" data-tour="nav-explorar">
+            <span class="nav-ico" aria-hidden="true">✦</span>
+            <span>Explorar</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="interesses" data-tour="nav-interesses">
+            <span class="nav-ico" aria-hidden="true">♡</span>
+            <span>Interesses</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="favoritos" data-tour="nav-favoritos">
+            <span class="nav-ico" aria-hidden="true">★</span>
+            <span>Favoritos</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="codigos" data-tour="nav-codigos">
+            <span class="nav-ico" aria-hidden="true">#</span>
+            <span>Códigos</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ========== INTERESSES ========== -->
+      <section id="screen-interesses" class="screen">
+        <header class="feed-header shrink-0">
+          <div>
+            <p class="eyebrow">Cliente</p>
+            <h2 class="text-base font-bold">Meus interesses</h2>
+          </div>
+          <button type="button" class="btn-text" data-client-nav="feed">Explorar</button>
+        </header>
+        <div class="screen-body form-pad scroll pb-nav">
+          <p class="fav-hint">Ficam guardados por <strong>7 dias</strong> para você decidir com calma.</p>
+          <div id="lista-interesses" class="ads-list int-list"></div>
+        </div>
+        <nav class="bottom-nav client-nav floating-tab">
+          <button type="button" class="nav-item" data-client-nav="feed">
+            <span class="nav-ico" aria-hidden="true">✦</span>
+            <span>Explorar</span>
+          </button>
+          <button type="button" class="nav-item active" data-client-nav="interesses">
+            <span class="nav-ico" aria-hidden="true">♡</span>
+            <span>Interesses</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="favoritos">
+            <span class="nav-ico" aria-hidden="true">★</span>
+            <span>Favoritos</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="codigos">
+            <span class="nav-ico" aria-hidden="true">#</span>
+            <span>Códigos</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ========== FAVORITOS ========== -->
+      <section id="screen-favoritos" class="screen">
+        <header class="feed-header shrink-0">
+          <div>
+            <p class="eyebrow">Cliente</p>
+            <h2 class="text-base font-bold">Favoritos</h2>
+          </div>
+          <button type="button" class="btn-text" data-client-nav="feed">Explorar</button>
+        </header>
+        <div class="screen-body form-pad scroll pb-nav">
+          <p class="fav-hint">Salve para ver outro dia, mesmo sem fechar negócio agora.</p>
+          <div id="lista-favoritos" class="ads-list fav-list"></div>
+        </div>
+        <nav class="bottom-nav client-nav floating-tab">
+          <button type="button" class="nav-item" data-client-nav="feed">
+            <span class="nav-ico" aria-hidden="true">✦</span>
+            <span>Explorar</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="interesses">
+            <span class="nav-ico" aria-hidden="true">♡</span>
+            <span>Interesses</span>
+          </button>
+          <button type="button" class="nav-item active" data-client-nav="favoritos">
+            <span class="nav-ico" aria-hidden="true">★</span>
+            <span>Favoritos</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="codigos">
+            <span class="nav-ico" aria-hidden="true">#</span>
+            <span>Códigos</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ========== CÓDIGOS CLIENTE ========== -->
+      <section id="screen-codigos" class="screen">
+        <header class="feed-header shrink-0">
+          <div>
+            <p class="eyebrow">Cliente</p>
+            <h2 class="text-base font-bold">Códigos e avaliações</h2>
+          </div>
+          <button type="button" class="btn-text" data-client-nav="feed">Explorar</button>
+        </header>
+        <div class="screen-body form-pad scroll pb-nav">
+          <label class="label">Validar código do anunciante</label>
+          <input id="input-codigo-validar" class="input" type="text" placeholder="Ex.: DN-AB12CD" />
+          <button type="button" id="btn-validar-codigo" class="btn btn-primary mt-3">Validar e avaliar</button>
+          <p id="codigo-erro" class="erro hidden"></p>
+
+          <div class="section-head" style="margin-top:1.25rem">
+            <h3>Seus códigos</h3>
+          </div>
+          <div id="lista-codigos-cliente" class="ads-list"></div>
+        </div>
+        <nav class="bottom-nav client-nav floating-tab">
+          <button type="button" class="nav-item" data-client-nav="feed">
+            <span class="nav-ico" aria-hidden="true">✦</span>
+            <span>Explorar</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="interesses">
+            <span class="nav-ico" aria-hidden="true">♡</span>
+            <span>Interesses</span>
+          </button>
+          <button type="button" class="nav-item" data-client-nav="favoritos">
+            <span class="nav-ico" aria-hidden="true">★</span>
+            <span>Favoritos</span>
+          </button>
+          <button type="button" class="nav-item active" data-client-nav="codigos">
+            <span class="nav-ico" aria-hidden="true">#</span>
+            <span>Códigos</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- ========== AVALIAR ========== -->
+      <section id="screen-avaliar" class="screen">
+        <header class="topbar">
+          <button type="button" class="btn-back" id="btn-voltar-codigos">← Voltar</button>
+          <h2>Avaliar</h2>
+          <span class="topbar-spacer"></span>
+        </header>
+        <div class="screen-body form-pad scroll">
+          <p class="hint" id="avaliar-negocio">Negócio</p>
+          <p class="hint">Só depois da avaliação o desconto fica disponível. Não compartilhe o código.</p>
+          <label class="label">Nota (1 a 5)</label>
+          <div class="stars" id="stars">
+            <button type="button" data-star="1">★</button>
+            <button type="button" data-star="2">★</button>
+            <button type="button" data-star="3">★</button>
+            <button type="button" data-star="4">★</button>
+            <button type="button" data-star="5">★</button>
+          </div>
+          <label class="label">Sua opinião *</label>
+          <textarea id="avaliar-texto" class="input textarea" rows="4" placeholder="Como foi o atendimento / produto / serviço?"></textarea>
+          <p id="avaliar-erro" class="erro hidden"></p>
+          <button type="button" id="btn-enviar-avaliacao" class="btn btn-primary mt-3">Enviar avaliação e liberar desconto</button>
+        </div>
+      </section>
+      <button type="button" id="btn-fab-suporte" class="fab-suporte hidden" aria-label="Fale com o desenvolvedor" title="Suporte">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3 21l1.5-4.4A8.4 8.4 0 0 1 3.5 12 8.5 8.5 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Tutorial interativo -->
+  <div id="tour-root" class="tour-root hidden" aria-live="polite">
+    <div class="tour-backdrop" id="tour-backdrop"></div>
+    <div class="tour-spotlight" id="tour-spotlight"></div>
+    <div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+      <p class="tour-step-label" id="tour-step-label">1 / 8</p>
+      <h3 class="tour-title" id="tour-title">Título</h3>
+      <p class="tour-text" id="tour-text">Texto</p>
+      <div class="tour-dots" id="tour-dots" aria-hidden="true"></div>
+      <div class="tour-actions">
+        <button type="button" id="tour-skip" class="tour-btn tour-btn-ghost">Pular</button>
+        <button type="button" id="tour-next" class="tour-btn tour-btn-primary">Próximo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Modal Google (desativado até OAuth oficial — sem contas fake) -->
+  <div id="modal-google" class="modal hidden" hidden aria-hidden="true">
+    <div class="modal-card">
+      <h3 class="font-bold text-lg mb-1">Login Google</h3>
+      <p class="text-sm text-ink-500 mb-4">
+        O login com Google oficial ainda não está habilitado. Use e-mail e senha.
+      </p>
+      <button type="button" id="btn-google-cancel" class="btn btn-ghost mt-3">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal cadastro para WhatsApp (visitante) -->
+  <div id="modal-auth-gate" class="modal hidden">
+    <div class="modal-card">
+      <h3 class="font-bold text-lg">Falar no WhatsApp</h3>
+      <p class="text-sm text-ink-500 mt-2" id="auth-gate-msg">
+        Para enviar mensagem no WhatsApp, crie uma conta ou entre com e-mail.
+      </p>
+      <button type="button" id="btn-gate-criar" class="btn btn-primary mt-3">Criar conta</button>
+      <button type="button" id="btn-gate-entrar" class="btn btn-secondary-light mt-2">Já tenho conta</button>
+      <button type="button" id="btn-gate-cancel" class="btn btn-ghost mt-2">Agora não</button>
+    </div>
+  </div>
+
+  <!-- Modal Perfil -->
+  <div id="modal-perfil" class="modal hidden">
+    <div class="modal-card modal-perfil">
+      <h3 class="font-bold text-lg">Seu perfil</h3>
+      <p class="text-sm text-ink-500 mt-1" id="perfil-nome-label">Conta</p>
+      <div class="perfil-preview-wrap">
+        <div class="perfil-preview" id="perfil-preview">
+          <img id="perfil-preview-img" class="hidden" alt="" />
+          <span id="perfil-preview-letter">D</span>
+        </div>
+      </div>
+      <input type="file" id="perfil-imagem" accept="image/*" hidden />
+      <div id="perfil-guest-actions" class="hidden">
+        <button type="button" id="btn-perfil-criar" class="btn btn-primary mt-2">Criar conta</button>
+        <button type="button" id="btn-perfil-entrar" class="btn btn-secondary-light mt-2">Já tenho conta</button>
+      </div>
+      <div id="perfil-account-actions">
+      <button type="button" id="btn-perfil-foto" class="perfil-action perfil-action-foto">
+        <svg class="perfil-action-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11.5" r="1.5"/><path d="m21 15-5-5-4 4-2-2-5 5"/></svg>
+        <span>Escolher foto da galeria</span>
+      </button>
+      <button type="button" id="btn-perfil-tutorial" class="perfil-action perfil-action-foto">
+        <svg class="perfil-action-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2"/><path d="M12 17h.01"/></svg>
+        <span>Ver tutorial do app</span>
+      </button>
+      <button type="button" id="btn-perfil-remover" class="perfil-action perfil-action-muted hidden">
+        Remover foto
+      </button>
+      <button type="button" id="btn-perfil-sair" class="perfil-action perfil-action-sair">
+        <svg class="perfil-action-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        <span>Sair da conta</span>
+      </button>
+      <button type="button" id="btn-perfil-excluir" class="perfil-action perfil-action-muted">
+        <span>Excluir conta permanentemente</span>
+      </button>
+      </div>
+      <button type="button" id="btn-perfil-fechar" class="btn btn-ghost mt-2">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal Impulsionar -->
+  <div id="modal-impulso" class="modal hidden">
+    <div class="modal-card scroll-modal">
+      <h3 class="font-bold text-lg">Impulsionar</h3>
+      <p class="text-sm text-ink-500 mt-1" id="impulso-anuncio-nome">Anúncio</p>
+      <p class="text-xs text-ink-500 mt-2" id="impulso-status-pacote">Sem pacote ativo</p>
+      <p class="text-xs text-ink-500">Restante do teto mensal: <strong id="impulso-restante">R$ 50</strong></p>
+      <p class="hint" style="margin-top:0.65rem">Escolha um pacote por quantidade de anúncios. Impulsionados aparecem antes no feed.</p>
+      <div id="lista-pacotes" class="pacotes"></div>
+      <button type="button" id="btn-usar-vaga" class="btn btn-primary mt-3 hidden">Usar 1 vaga neste anúncio</button>
+      <p id="impulso-erro" class="erro hidden"></p>
+      <button type="button" id="btn-impulso-cancel" class="btn btn-ghost mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal Gerar código -->
+  <div id="modal-gerar-codigo" class="modal hidden">
+    <div class="modal-card">
+      <h3 class="font-bold text-lg">Código de avaliação</h3>
+      <p class="text-sm text-ink-500 mt-1">Informe o desconto da próxima compra. O cliente só libera após avaliar.</p>
+      <label class="label">Desconto (R$) *</label>
+      <input id="codigo-desconto" class="input" type="number" min="1" step="1" placeholder="Ex.: 3" />
+      <label class="label">Nome do cliente (opcional)</label>
+      <input id="codigo-cliente-nome" class="input" type="text" placeholder="Quem fechou o negócio" />
+      <p id="gerar-codigo-erro" class="erro hidden"></p>
+      <button type="button" id="btn-confirmar-codigo" class="btn btn-primary mt-3">Gerar código</button>
+      <div id="codigo-gerado-box" class="codigo-box hidden">
+        <p class="text-xs">Passe este código só para o cliente:</p>
+        <p id="codigo-gerado-valor" class="codigo-valor"></p>
+        <p class="text-xs text-ink-500">Ele valida no app → avalia → libera o desconto.</p>
+      </div>
+      <button type="button" id="btn-gerar-codigo-fechar" class="btn btn-ghost mt-2">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal Liberar mais anúncios -->
+  <div id="modal-cota" class="modal hidden">
+    <div class="modal-card scroll-modal">
+      <h3 class="font-bold text-lg">Liberar mais anúncios</h3>
+      <p class="text-sm text-ink-500 mt-1">Cota base: <strong>10</strong>. Compre pacotes extras para o mês (valores por quantidade).</p>
+      <p class="text-xs text-ink-500" id="cota-atual-info">Cota atual: 10</p>
+      <div id="lista-cotas" class="pacotes"></div>
+      <p id="cota-erro" class="erro hidden"></p>
+      <button type="button" id="btn-cota-cancel" class="btn btn-ghost mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal pacote IA (somente imagens) -->
+  <div id="modal-ia-pack" class="modal hidden">
+    <div class="modal-card">
+      <h3 class="font-bold text-lg">Mais imagens com IA — R$ 1,00</h3>
+      <p class="text-sm text-ink-500 mt-2" id="ia-pack-msg">
+        Pagamento oficial pela Google Play / App Store. Libera +5 gerações de imagem com IA.
+      </p>
+      <p class="text-xs text-ink-500 mt-2" id="ia-pack-status"></p>
+      <p id="ia-pack-erro" class="erro hidden"></p>
+      <button type="button" id="btn-ia-pack-pagar" class="btn btn-primary mt-3">Pagar R$ 1,00 na loja</button>
+      <button type="button" id="btn-ia-pack-cancel" class="btn btn-ghost mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Loading billing IAP -->
+  <div id="billing-loading" class="billing-loading hidden" aria-live="polite">
+    <div class="billing-loading-card">
+      <div class="ia-spinner" aria-hidden="true"></div>
+      <p id="billing-loading-text">Processando pagamento...</p>
+    </div>
+  </div>
+
+  <!-- Modal Termos de Uso -->
+  <div id="modal-termos" class="modal hidden">
+    <div class="modal-card modal-termos scroll-modal">
+      <h3 class="termos-title">Termos de Uso e Política de Privacidade</h3>
+      <p class="termos-updated">Última atualização: Agosto de 2026</p>
+      <div class="termos-body" id="termos-body">
+        <h4>TERMOS DE USO E POLÍTICA DE PRIVACIDADE — APLICATIVO “DEU NEGÓCIO”</h4>
+        <p class="termos-meta">Última atualização: Agosto de 2026.</p>
+
+        <h5>1. DA NATUREZA DO SERVIÇO (BLINDAGEM DE INTERMEDIAÇÃO)</h5>
+        <p>1.1. O “Deu Negócio” atua única e exclusivamente como uma plataforma tecnológica de intermediação e divulgação de anúncios de comércios, prestadores de serviços e autônomos locais.</p>
+        <p>1.2. O aplicativo NÃO realiza vendas, NÃO processa pagamentos de transações entre usuários e anunciantes, NÃO realiza entregas e NÃO garante o cumprimento das ofertas publicadas.</p>
+        <p>1.3. Toda e qualquer negociação comercial, contratação, entrega ou pagamento ocorre FORA do ecossistema do aplicativo, de forma direta via WhatsApp ou canais externos definidos pelas partes.</p>
+        <p>1.4. O “Deu Negócio” exime-se de qualquer responsabilidade civil ou criminal por danos, golpes, fraudes, defeitos em produtos/serviços ou desacordos comerciais decorrentes das interações iniciadas na plataforma.</p>
+
+        <h5>2. REGRAS DE CONDUTA E DIRETRIZES DE CONTEÚDO (PROIBIÇÕES)</h5>
+        <p>2.1. É terminantemente proibida a criação de perfis ou anúncios falsos (fakes), o uso de dados de terceiros sem autorização (falsidade ideológica) ou a simulação de estabelecimentos inexistentes.</p>
+        <p>2.2. É estritamente proibida a publicação de conteúdos de cunho pornográfico, erótico, nudez, apologia a crimes, venda de armas, substâncias ilícitas, esquemas de pirâmide financeira, discursos de ódio ou preconceito de qualquer natureza.</p>
+        <p>2.3. O anunciante é o único e exclusivo responsável legal pela veracidade das imagens, preços, categorias e links adicionados em seu perfil.</p>
+
+        <h5>3. SISTEMA DE DENÚNCIAS E PENALIDADES</h5>
+        <p>3.1. A plataforma disponibiliza aos usuários um canal direto de denúncia para relatar abusos ou descumprimento destes termos.</p>
+        <p>3.2. O “Deu Negócio” reserva-se o direito de suspender, bloquear ou excluir definitivamente, sem aviso prévio e sem direito a reembolso de mensalidades, qualquer conta que viole as diretrizes estipuladas.</p>
+
+        <h5>4. POLÍTICA DE PRIVACIDADE E TRATAMENTO DE DADOS (LGPD)</h5>
+        <p>4.1. Em total conformidade com a Lei Geral de Proteção de Dados (LGPD), o aplicativo coleta a localização do usuário para exibir anúncios próximos, além do número de telefone celular para viabilizar o contato comercial (Match).</p>
+        <p>4.2. Dados sensíveis como CPF ou CNPJ coletados no cadastro do anunciante são armazenados de forma criptografada (AES-256-GCM) no servidor da plataforma, utilizados estritamente para prevenção de fraudes e segurança da rede, nunca sendo exibidos publicamente para outros usuários no feed ou em perfis de terceiros. O aplicativo móvel não armazena o número completo do documento em texto legível.</p>
+
+        <h5>5. DA UNICIDADE DE CADASTRO E POLÍTICA ANTIFRAUDE</h5>
+        <p>5.1. CLÁUSULA 5 — DA UNICIDADE DE CADASTRO E POLÍTICA ANTIFRAUDE: Cada cidadão ou empresa possui direito a apenas 1 (um) cadastro de teste gratuito de 30 dias na plataforma. É terminantemente proibido o reuso de CPF, CNPJ ou e-mails de contas excluídas ou inativas para obter novas vantagens gratuitas. O Deu Negócio reserva-se o direito legal, sob amparo da LGPD para prevenção a fraudes, de armazenar permanentemente em uma lista de segurança os números de CPF, CNPJ e e-mails de contas deletadas, bloqueando de forma vitalícia novas tentativas de fraudar o sistema de cobrança.</p>
+
+        <p class="termos-closing">Ao marcar a caixa de seleção, você declara estar ciente e concordar integralmente com todas as cláusulas acima estipuladas.</p>
+      </div>
+      <button type="button" id="btn-termos-fechar" class="btn btn-primary mt-3">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal Denúncia -->
+  <div id="modal-denuncia" class="modal hidden">
+    <div class="modal-card">
+      <h3 class="font-bold text-lg">Denunciar anúncio</h3>
+      <p class="text-sm text-ink-500 mt-1" id="denuncia-anuncio-nome">Anúncio</p>
+      <label class="label">Motivo *</label>
+      <select id="denuncia-motivo" class="input">
+        <option value="">Selecione</option>
+        <option value="golpe">Golpe / fraude</option>
+        <option value="conteudo_improprio">Conteúdo impróprio</option>
+        <option value="dados_falsos">Dados falsos</option>
+        <option value="spam">Spam / propaganda indevida</option>
+        <option value="outro">Outro</option>
+      </select>
+      <label class="label">Detalhes (opcional)</label>
+      <textarea id="denuncia-detalhe" class="input textarea" rows="3" placeholder="Descreva o problema..."></textarea>
+      <p id="denuncia-erro" class="erro hidden"></p>
+      <button type="button" id="btn-denuncia-enviar" class="btn btn-primary mt-3">Enviar denúncia</button>
+      <button type="button" id="btn-denuncia-cancel" class="btn btn-ghost mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Modal Ticket suporte -->
+  <div id="modal-suporte" class="modal modal-center hidden">
+    <div class="modal-card modal-suporte-card scroll-modal">
+      <h3 class="font-bold text-lg">Fale com o suporte</h3>
+      <p class="text-sm text-ink-500 mt-2">Envie sugestões ou reclamações e veja a resposta do suporte aqui.</p>
+      <div id="suporte-historico" class="suporte-historico"></div>
+      <label class="label" for="suporte-tipo">Tipo de Mensagem</label>
+      <select id="suporte-tipo" class="input">
+        <option value="">Selecione</option>
+        <option value="sugestao">Sugestão</option>
+        <option value="reclamacao">Reclamação/Bug</option>
+        <option value="outros">Outros</option>
+      </select>
+      <label class="label" for="suporte-mensagem">Sua Mensagem</label>
+      <textarea id="suporte-mensagem" class="input textarea" rows="4" placeholder="Digite aqui detalhadamente o que aconteceu ou a sua ideia..."></textarea>
+      <p id="suporte-erro" class="erro hidden"></p>
+      <button type="button" id="btn-suporte-enviar" class="btn btn-primary mt-3">Enviar Ticket</button>
+      <button type="button" id="btn-suporte-cancel" class="btn btn-ghost mt-2">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal Filtros do feed -->
+  <div id="modal-filtros" class="modal hidden">
+    <div class="modal-card scroll-modal modal-filtros">
+      <h3 class="font-bold text-lg">Filtros</h3>
+      <p class="text-sm text-ink-500 mt-1">Refine o que aparece no Explorar.</p>
+      <div class="feed-filters-sheet">
+        <label class="label">Estado</label>
+        <select id="filtro-estado" class="field feed-field"></select>
+        <label class="label">Cidade</label>
+        <select id="filtro-cidade" class="field feed-field" disabled>
+          <option value="">Cidade</option>
+        </select>
+        <label class="label">Tipo de anúncio</label>
+        <select id="filtro-categoria" class="field feed-field"></select>
+        <label class="label">Subtipo</label>
+        <select id="filtro-subtipo" class="field feed-field" disabled>
+          <option value="">Subtipo</option>
+        </select>
+      </div>
+      <button type="button" id="btn-filtros-aplicar" class="btn btn-primary mt-3">Aplicar filtros</button>
+      <button type="button" id="btn-filtros-limpar" class="btn btn-ghost mt-2">Limpar</button>
+      <button type="button" id="btn-filtros-fechar" class="btn btn-ghost mt-1">Fechar</button>
+    </div>
+  </div>
+
+  <!-- Modal Imagens ilustrativas -->
+  <div id="modal-ilustrativas" class="modal hidden">
+    <div class="modal-card scroll-modal modal-ilustrativas">
+      <h3 class="font-bold text-lg">Imagens ilustrativas</h3>
+      <p class="text-sm text-ink-500 mt-1" id="ilustrativas-hint">
+        Escolha uma imagem pronta se você ainda não tem foto do negócio.
+      </p>
+      <div id="grade-ilustrativas" class="ilust-grid"></div>
+      <button type="button" id="btn-ilustrativas-fechar" class="btn btn-ghost mt-2">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    try {
+      if (typeof nw !== 'undefined' && nw.Window) {
+        var win = nw.Window.get();
+        win.show();
+        win.focus();
+      }
+    } catch (e) {}
+  </script>
+  <script src="data/demo.js"></script>
+  <script src="data/cidades.js"></script>
+  <script src="data/impulsos.js"></script>
+  <script src="data/cotas.js"></script>
+  <script src="data/env.generated.js"></script>
+  <script src="data/api.js"></script>
+  <script src="data/ai-config.js"></script>
+  <script src="data/billing-config.js"></script>
+  <script src="data/billing.js"></script>
+  <script src="data/categorias.js"></script>
+  <script src="data/ilustrativas.js"></script>
+  <script src="data/moderation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

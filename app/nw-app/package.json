@@ -1,0 +1,14 @@
+{
+  "name": "deu-negocio-app",
+  "version": "1.0.0",
+  "main": "index.html",
+  "window": {
+    "title": "Deu Negocio — App (celular)",
+    "icon": "assets/app-icon.png",
+    "width": 390,
+    "height": 844,
+    "min_width": 360,
+    "min_height": 640,
+    "resizable": true
+  }
+}

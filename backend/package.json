@@ -1,0 +1,22 @@
+{
+  "name": "deu-negocio-backend",
+  "version": "1.0.0",
+  "description": "API Deu Negócio — regras de negócio e saldo de anúncios",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.3",
+    "nodemailer": "^9.0.4"
+  },
+  "private": true
+}

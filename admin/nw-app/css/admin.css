@@ -1,0 +1,118 @@
+.nav-active {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.input {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  min-width: 10rem;
+}
+
+.input:focus {
+  outline: 2px solid #10b981;
+  outline-offset: 1px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #059669;
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #047857;
+}
+
+.btn-ghost {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.btn-warn {
+  background: #f59e0b;
+  color: #fff;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-pago,
+.badge-aprovado,
+.badge-ativo {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.badge-pendente {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.badge-rejeitado,
+.badge-suspenso,
+.badge-bloqueado,
+.badge-cancelado,
+.badge-expirado {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-pausado {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.progress-track {
+  height: 0.5rem;
+  background: #e2e8f0;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #059669);
+  border-radius: 9999px;
+}

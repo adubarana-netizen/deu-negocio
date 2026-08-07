@@ -1,0 +1,14 @@
+{
+  "appId": "com.deunegocio.app",
+  "appName": "Deu Negócio",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  },
+  "_comment": "Dev LAN: cleartext true. Release: copiar capacitor.config.production.json → capacitor.config.json antes do AAB"
+}
+

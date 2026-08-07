@@ -1,0 +1,6 @@
+# Sempre que modificar o Admin ou o App, rode este comando (ou peça ao Cursor):
+#   scripts\atualizar-atalhos.bat
+#
+# Ele:
+# 1. Copia os arquivos atualizados para admin\nw-app e app\nw-app
+# 2. Recria os atalhos na Área de Trabalho (sem tela preta, direto no nw.exe)

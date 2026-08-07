@@ -1,0 +1,70 @@
+# Cursor / IDE
+.cursor/
+
+# Dependências
+node_modules/
+**/node_modules/
+
+# Ambiente / secrets
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+**/.dev.vars
+
+# Runtime gerado a partir do .env (pode conter chaves públicas locais)
+**/data/env.generated.js
+**/admin-env.generated.js
+admin/js/admin-env.generated.js
+admin/nw-app/js/admin-env.generated.js
+
+# Banco SQLite local (dados reais)
+data/*.sqlite
+data/*.sqlite-*
+backend/data/
+
+# Secrets gerados localmente
+scripts/render-env-gerado.txt
+
+# Logs e caches
+*.log
+.DS_Store
+Thumbs.db
+.cache/
+
+# Builds
+dist/
+build/
+out/
+**/build/
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/capacitor-cordova-android-plugins/
+
+# NW.js cache / perfil local (não versionar)
+**/.nw-userdata/
+**/.cache/
+admin/.cache/
+app/.cache/
+admin/nw-app/.cache/
+
+# Runtime NW.js (binários pesados — só o código-fonte vai pro Git)
+*.dll
+*.exe
+*.pak
+icudtl.dat
+v8_context_snapshot.bin
+**/swiftshader/
+**/locales/
+**/notification_helper.exe
+**/nw.exe
+**/nw.dll
+**/node.dll
+
+# Dados locais de runtime
+data/moderation.json
+data/*.json
+!data/.gitkeep
+data/*.sqlite
+data/*.sqlite-*
